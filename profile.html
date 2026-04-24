@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - My Profile</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark"></span> MDB Member</div>
+        <nav class="menu">
+          <a href="member-dashboard.html">Dashboard</a>
+          <a href="kaavu-list.html">Kaavu</a>
+          <a href="events.html">Events</a>
+          <a href="contribution.html">Contributions</a>
+          <a class="active" href="profile.html">My Profile</a>
+          <a href="index.html">Logout</a>
+        </nav>
+      </aside>
+      <main class="portal-content">
+        <div class="portal-main">
+          <section class="portal-top">
+            <div>
+              <h3>My Profile</h3>
+              <p>Profile and membership details.</p>
+            </div>
+            <span class="status approved">Verified Member</span>
+          </section>
+
+          <section class="card profile-hero">
+            <div class="profile-header">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="avatar">HM</div>
+                <div>
+                  <h2>Harikrishnan M</h2>
+                  <p>Member ID: MDB-2026-01427</p>
+                </div>
+              </div>
+              <a class="btn btn-primary" href="#">Edit Profile</a>
+            </div>
+            <div class="profile-meta">
+              <div class="meta-item">
+                <div class="label">Membership Plan</div>
+                <strong>Family Plan</strong>
+              </div>
+              <div class="meta-item">
+                <div class="label">Member Since</div>
+                <strong>April 2026</strong>
+              </div>
+              <div class="meta-item">
+                <div class="label">Assigned Kaavu</div>
+                <strong>Muchilottu Kavu - Taliparamba</strong>
+              </div>
+              <div class="meta-item">
+                <div class="label">Status</div>
+                <strong>Active</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="section grid-2">
+            <article class="card">
+              <h3>Basic Information</h3>
+              <ul class="info-list">
+                <li><span class="label">Full Name</span><span class="value">Harikrishnan M</span></li>
+                <li><span class="label">Email</span><span class="value">harikrishnan@example.com</span></li>
+                <li><span class="label">Phone</span><span class="value">+91-9876543210</span></li>
+                <li><span class="label">Address</span><span class="value">Taliparamba, Kannur</span></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Membership Info</h3>
+              <ul class="info-list">
+                <li><span class="label">Plan</span><span class="value">Family Plan</span></li>
+                <li><span class="label">Status</span><span class="value">Active</span></li>
+                <li><span class="label">Kaavu</span><span class="value">Muchilottu Kavu - Taliparamba</span></li>
+                <li><span class="label">Renewal Date</span><span class="value">24 Apr 2027</span></li>
+              </ul>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

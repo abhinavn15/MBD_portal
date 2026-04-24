@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - Committee Approval</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="public-header">
+      <div class="wrap">
+        <div class="brand"><span class="brand-mark"></span> MDB Committee Review</div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="public-main">
+      <section class="section card">
+        <h1>Committee Approval</h1>
+        <p>Your membership request has been submitted and is currently under committee review.</p>
+        <span class="status pending">Status: Awaiting Committee Approval</span>
+        <div class="steps" style="margin-top: 12px;">
+          <div class="step"><strong>Step 1</strong><br />Select Membership Plan</div>
+          <div class="step"><strong>Step 2</strong><br />Enter Registration Details</div>
+          <div class="step"><strong>Step 3</strong><br />Pay Membership Fee</div>
+          <div class="step active-step"><strong>Step 4</strong><br />Committee Approval</div>
+        </div>
+      </section>
+
+      <section class="section card">
+        <h3>Submitted Application</h3>
+        <p>Name: <strong id="app-name">Member</strong></p>
+        <p>Plan: <strong id="app-plan">-</strong></p>
+        <p>Kaavu: <strong id="app-kaavu">-</strong></p>
+        <p>Payment: Received</p>
+      </section>
+
+      <section class="section card">
+        <a id="approve-member" class="btn btn-success" href="index.html">Return to Website</a>
+      </section>
+    </main>
+    <script src="demo-flow.js"></script>
+  </body>
+</html>

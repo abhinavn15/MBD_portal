@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - Membership Payment</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="public-header">
+      <div class="wrap">
+        <div class="brand"><span class="brand-mark"></span> MDB Payment</div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="public-main">
+      <section class="section card">
+        <h1>Pay Membership Fee</h1>
+        <p>Complete payment to submit membership request for committee approval.</p>
+        <div class="steps">
+          <div class="step"><strong>Step 1</strong><br />Select Membership Plan</div>
+          <div class="step"><strong>Step 2</strong><br />Enter Registration Details</div>
+          <div class="step active-step"><strong>Step 3</strong><br />Pay Membership Fee</div>
+          <div class="step"><strong>Step 4</strong><br />Committee Approval</div>
+        </div>
+      </section>
+
+      <section class="section grid-2">
+        <article class="card">
+          <h3>Payment Summary</h3>
+          <p>Plan: <strong id="pay-plan">-</strong></p>
+          <p>Member: <strong id="pay-member">-</strong></p>
+          <p>Kaavu: <strong id="pay-kaavu">-</strong></p>
+          <p>Total Payable: <strong id="pay-total">-</strong></p>
+        </article>
+        <article class="card">
+          <h3>Payment Method</h3>
+          <ul class="list">
+            <li>UPI</li>
+            <li>Card</li>
+            <li>Net Banking</li>
+          </ul>
+          <span class="status approved">Transaction Status: Successful</span>
+        </article>
+      </section>
+
+      <section class="section card">
+        <a id="submit-payment" class="btn btn-primary" href="committee-approval.html">Submit for Committee Approval</a>
+        <a class="btn btn-ghost" href="registration-details.html">Back to Registration Details</a>
+        <div id="payment-error" class="error-text"></div>
+      </section>
+    </main>
+    <script src="demo-flow.js"></script>
+  </body>
+</html>

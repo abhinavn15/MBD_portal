@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - Login</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="public-header">
+      <div class="wrap">
+        <div class="brand"><span class="brand-mark"></span> MDB Portal Login</div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="register-flow.html">Become a Member</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="public-main auth-wrap">
+      <section class="auth-card">
+        <h2>Sign In</h2>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-identifier">Email or Phone</label>
+            <input id="login-identifier" class="input" type="text" placeholder="Enter email or phone" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" class="input" type="password" placeholder="Enter password" />
+          </div>
+
+          <div class="inline-row" style="margin-top: 8px;">
+            <label class="checkbox-row">
+              <input type="checkbox" id="remember-me" />
+              Remember me
+            </label>
+            <button type="button" id="forgot-password" class="link-btn">Forgot Password?</button>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <button id="login-submit" type="submit" class="btn btn-primary">Login</button>
+          </div>
+          <div id="login-error" class="error-text"></div>
+        </form>
+      </section>
+    </main>
+    <script src="demo-flow.js"></script>
+  </body>
+</html>

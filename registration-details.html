@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - Registration Details</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="public-header">
+      <div class="wrap">
+        <div class="brand"><span class="brand-mark"></span> MDB Registration</div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="public-main">
+      <section class="section card">
+        <h1>Registration Details</h1>
+        <p>Enter your basic details and select your nearby kaavu for membership mapping.</p>
+        <div class="steps">
+          <div class="step"><strong>Step 1</strong><br />Select Membership Plan</div>
+          <div class="step active-step"><strong>Step 2</strong><br />Enter Registration Details</div>
+          <div class="step"><strong>Step 3</strong><br />Pay Membership Fee</div>
+          <div class="step"><strong>Step 4</strong><br />Committee Approval</div>
+        </div>
+      </section>
+
+      <section class="section card">
+        <h3>Member Information Form</h3>
+        <p>Selected Plan: <strong id="details-plan">Not selected</strong></p>
+        <form id="registration-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input class="input" id="fullName" type="text" placeholder="Enter full name" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input class="input" id="phone" type="tel" placeholder="Enter phone number" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input class="input" id="email" type="email" placeholder="Enter email address" />
+            </div>
+            <div class="form-group">
+              <label for="kaavu">Select Nearby Kaavu</label>
+              <select class="select" id="kaavu">
+                <option value="">Choose kaavu</option>
+                <option>Muchilottu Kavu - Taliparamba</option>
+                <option>Muchilottu Kavu - Payyanur</option>
+                <option>Muchilottu Kavu - Azhikode</option>
+                <option>Muchilottu Kavu - Pappinisseri</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: 12px;">
+            <label for="address">Address</label>
+            <textarea class="textarea" id="address" placeholder="Enter address"></textarea>
+          </div>
+          <div style="margin-top: 14px;">
+            <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+            <a class="btn btn-ghost" href="register-flow.html">Back to Membership Plans</a>
+          </div>
+          <div id="details-error" class="error-text"></div>
+        </form>
+      </section>
+    </main>
+    <script src="demo-flow.js"></script>
+  </body>
+</html>

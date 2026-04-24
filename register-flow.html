@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - Membership Selection</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="public-header">
+      <div class="wrap">
+        <div class="brand"><span class="brand-mark"></span> MDB Membership</div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="public-main">
+      <section class="section card">
+        <h1>Select Membership Plan</h1>
+        <p>Choose your membership plan to begin the MDB registration process.</p>
+        <div class="steps">
+          <div class="step active-step"><strong>Step 1</strong><br />Select Membership Plan</div>
+          <div class="step"><strong>Step 2</strong><br />Enter Registration Details</div>
+          <div class="step"><strong>Step 3</strong><br />Pay Membership Fee</div>
+          <div class="step"><strong>Step 4</strong><br />Committee Approval</div>
+        </div>
+      </section>
+
+      <section class="section plan-grid">
+        <article class="plan-card" data-plan="yearly200">
+          <h3>Yearly Membership</h3>
+          <div class="price">INR 200</div>
+          <p class="muted-small">Renewal required every year.</p>
+        </article>
+        <article class="plan-card" data-plan="yearly1000">
+          <h3>Yearly Membership</h3>
+          <div class="price">INR 1,000</div>
+          <p class="muted-small">Renewal required every year.</p>
+        </article>
+        <article class="plan-card" data-plan="lifetime">
+          <h3>Lifetime Membership</h3>
+          <div class="price">INR 10,000</div>
+          <p class="muted-small">One-time payment with no yearly renewal.</p>
+        </article>
+      </section>
+
+      <section class="section card">
+        <p id="selected-plan-text">Selected: None</p>
+        <a id="continue-plan" class="btn btn-primary" href="registration-details.html">Continue to Registration</a>
+        <a class="btn btn-ghost" href="index.html">Back to Home</a>
+        <div id="plan-error" class="error-text"></div>
+      </section>
+    </main>
+    <script src="demo-flow.js"></script>
+  </body>
+</html>

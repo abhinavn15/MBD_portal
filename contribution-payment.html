@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - Contribution Payment</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark"></span> MDB Member</div>
+        <nav class="menu">
+          <a href="member-dashboard.html">Dashboard</a>
+          <a href="kaavu-list.html">Kaavu</a>
+          <a href="events.html">Events</a>
+          <a class="active" href="contribution.html">Contributions</a>
+          <a href="profile.html">My Profile</a>
+          <a href="index.html">Logout</a>
+        </nav>
+      </aside>
+      <main class="portal-content">
+        <div class="portal-main">
+          <section class="portal-top">
+            <div>
+              <h3>Contribution Payment</h3>
+              <p>Review details and proceed with payment.</p>
+            </div>
+          </section>
+
+          <section class="grid-2">
+            <article class="card">
+              <h3>Contribution Summary</h3>
+              <p>Kaavu: <strong id="pay-contribution-kaavu">-</strong></p>
+              <p>Amount: <strong id="pay-contribution-amount">-</strong></p>
+              <p>Description: <strong id="pay-contribution-description">-</strong></p>
+            </article>
+            <article class="card">
+              <h3>Payment Method</h3>
+              <ul class="list">
+                <li>UPI</li>
+                <li>Card</li>
+                <li>Net Banking</li>
+              </ul>
+            </article>
+          </section>
+
+          <section class="section card">
+            <a id="confirm-contribution-payment" class="btn btn-primary" href="contribution.html">Proceed to Payment</a>
+            <a class="btn btn-ghost" href="contribution.html">Back to Contributions</a>
+            <div id="contribution-payment-error" class="error-text"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="demo-flow.js"></script>
+  </body>
+</html>

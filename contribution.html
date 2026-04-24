@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - Contributions</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark"></span> MDB Member</div>
+        <nav class="menu">
+          <a href="member-dashboard.html">Dashboard</a>
+          <a href="kaavu-list.html">Kaavu</a>
+          <a href="events.html">Events</a>
+          <a class="active" href="contribution.html">Contributions</a>
+          <a href="profile.html">My Profile</a>
+          <a href="index.html">Logout</a>
+        </nav>
+      </aside>
+      <main class="portal-content">
+        <div class="portal-main">
+          <section class="portal-top">
+            <div>
+              <h3>Kaavu Contributions</h3>
+              <p>View your past contributions and add a new contribution.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3>Past Contributions</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Kaavu</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Reference ID</th>
+                  <th>Status</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="contribution-history-body"></tbody>
+            </table>
+          </section>
+
+          <section class="section card">
+            <h3>Add Contribution</h3>
+            <form id="contribution-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contribution-amount">Amount (INR)</label>
+                  <input id="contribution-amount" class="input" type="number" min="1" placeholder="Enter amount" />
+                </div>
+                <div class="form-group">
+                  <label for="contribution-kaavu">Kaavu</label>
+                  <select id="contribution-kaavu" class="select">
+                    <option value="">Choose kaavu</option>
+                    <option>Muchilottu Kavu - Taliparamba</option>
+                    <option>Muchilottu Kavu - Payyanur</option>
+                    <option>Muchilottu Kavu - Azhikode</option>
+                    <option>Muchilottu Kavu - Pappinisseri</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top: 12px;">
+                <label for="contribution-description">Description</label>
+                <textarea
+                  id="contribution-description"
+                  class="textarea"
+                  placeholder="Enter contribution purpose/details"
+                ></textarea>
+              </div>
+              <div style="margin-top: 14px;">
+                <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+              </div>
+              <div id="contribution-error" class="error-text"></div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="demo-flow.js"></script>
+  </body>
+</html>

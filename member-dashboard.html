@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - Member Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark"></span> MDB Member</div>
+        <nav class="menu">
+          <a class="active" href="member-dashboard.html">Dashboard</a>
+          <a href="kaavu-list.html">Kaavu</a>
+          <a href="events.html">Events</a>
+          <a href="contribution.html">Contributions</a>
+          <a href="profile.html">My Profile</a>
+          <a href="index.html">Logout</a>
+        </nav>
+      </aside>
+      <main class="portal-content">
+        <div class="portal-main">
+          <section class="portal-top">
+            <div>
+              <h3>Welcome back, <span id="member-name">Member</span></h3>
+              <p id="member-kaavu">Kaavu: Muchilottu Kavu - Taliparamba</p>
+        
+            </div>
+            <span class="status approved">Membership Active</span>
+          </section>
+
+          <section class="card kaavu-hero">
+            <h2 id="kaavu-name">Muchilottu Kavu - Taliparamba</h2>
+            <p>
+              A heritage kaavu community supported by MDB through festival coordination,
+              member communication, and service programs.
+            </p>
+            <div class="meta-grid">
+              <div class="meta-item">
+                <div class="label">Location</div>
+                <strong id="kaavu-location">Taliparamba, Kannur</strong>
+              </div>
+              <div class="meta-item">
+                <div class="label">Committee Contact</div>
+                <strong>Raghavan N - +91 98765 10234</strong>
+              </div>
+              <div class="meta-item">
+                <div class="label">Member Since</div>
+                <strong>April 2026</strong>
+              </div>
+              <div class="meta-item">
+                <div class="label">Membership Plan</div>
+                <strong id="member-plan">Yearly Membership</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="section card">
+            <h3>About This Kaavu</h3>
+            <p>
+              <span id="kaavu-name-about">Muchilottu Kavu - Taliparamba</span> is one of the key kaavu communities
+              in the MDB network. Members can view kaavu announcements, upcoming
+              festivals, committee notices, and participation updates directly in
+              this dashboard.
+            </p>
+            <p>
+              Region: Kannur North | Registered Members: 325 | Festival Season:
+              May - June
+            </p>
+          </section>
+
+          <section class="section grid-2">
+            <article class="card">
+              <h3>Kaavu Announcements</h3>
+              <ul class="list">
+                <li>Committee meeting scheduled for Sunday at kaavu office.</li>
+                <li>Volunteer registration open for annual festival support.</li>
+                <li>New circular published for monthly member contributions.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Upcoming Festivals & Events</h3>
+              <ul class="list">
+                <li>May 12 - Theyyam preparation and ritual setup</li>
+                <li>May 25 - Special pooja and prasadam distribution</li>
+                <li>June 06 - Annual festival celebration</li>
+              </ul>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="demo-flow.js"></script>
+  </body>
+</html>
