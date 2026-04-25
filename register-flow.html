@@ -12,16 +12,19 @@
         <div class="brand"><span class="brand-mark"></span> MDB Membership</div>
         <nav class="nav-links">
           <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
           <a href="login.html">Login</a>
         </nav>
       </div>
     </header>
 
     <main class="public-main">
-      <section class="section card">
+      <section class="section card page-header">
+        <span class="eyebrow">Join MDB</span>
         <h1>Select Membership Plan</h1>
-        <p>Choose your membership plan to begin the MDB registration process.</p>
-        <div class="steps">
+        <p class="page-lead">Choose a plan to start registration. Pricing and plans shown here are for demo purposes only.</p>
+        <div class="steps steps-spaced">
           <div class="step active-step"><strong>Step 1</strong><br />Select Membership Plan</div>
           <div class="step"><strong>Step 2</strong><br />Enter Registration Details</div>
           <div class="step"><strong>Step 3</strong><br />Pay Membership Fee</div>
@@ -48,9 +51,11 @@
       </section>
 
       <section class="section card">
-        <p id="selected-plan-text">Selected: None</p>
-        <a id="continue-plan" class="btn btn-primary" href="registration-details.html">Continue to Registration</a>
-        <a class="btn btn-ghost" href="index.html">Back to Home</a>
+        <p id="selected-plan-text"><strong>Selected:</strong> None</p>
+        <div class="form-actions">
+          <a id="continue-plan" class="btn btn-primary" href="registration-details.html">Continue to Registration</a>
+          <a class="btn btn-ghost" href="index.html">Back to Home</a>
+        </div>
         <div id="plan-error" class="error-text"></div>
       </section>
     </main>

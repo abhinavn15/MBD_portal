@@ -15,6 +15,8 @@
           <a href="kaavu-list.html">Kaavu</a>
           <a href="events.html">Events</a>
           <a class="active" href="contribution.html">Contributions</a>
+          <a href="portal-payments.html">Payments</a>
+          <a href="portal-support.html">Support</a>
           <a href="profile.html">My Profile</a>
           <a href="index.html">Logout</a>
         </nav>
@@ -23,9 +25,11 @@
         <div class="portal-main">
           <section class="portal-top">
             <div>
+              <span class="eyebrow">Checkout</span>
               <h3>Contribution Payment</h3>
               <p>Review details and proceed with payment.</p>
             </div>
+            <span class="badge">Secure demo</span>
           </section>
 
           <section class="grid-2">
@@ -37,17 +41,19 @@
             </article>
             <article class="card">
               <h3>Payment Method</h3>
-              <ul class="list">
-                <li>UPI</li>
-                <li>Card</li>
-                <li>Net Banking</li>
-              </ul>
+              <div class="tag-list">
+                <span class="tag">UPI</span>
+                <span class="tag">Card</span>
+                <span class="tag">Net Banking</span>
+              </div>
             </article>
           </section>
 
           <section class="section card">
-            <a id="confirm-contribution-payment" class="btn btn-primary" href="contribution.html">Proceed to Payment</a>
-            <a class="btn btn-ghost" href="contribution.html">Back to Contributions</a>
+            <div class="form-actions">
+              <a id="confirm-contribution-payment" class="btn btn-primary" href="contribution.html">Confirm payment</a>
+              <a class="btn btn-ghost" href="contribution.html">Back to Contributions</a>
+            </div>
             <div id="contribution-payment-error" class="error-text"></div>
           </section>
         </div>

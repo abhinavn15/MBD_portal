@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB - My Payments</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark"></span> MDB Member</div>
+        <nav class="menu">
+          <a href="member-dashboard.html">Dashboard</a>
+          <a href="kaavu-list.html">Kaavu</a>
+          <a href="events.html">Events</a>
+          <a href="contribution.html">Contributions</a>
+          <a class="active" href="portal-payments.html">Payments</a>
+          <a href="portal-support.html">Support</a>
+          <a href="profile.html">My Profile</a>
+          <a href="index.html">Logout</a>
+        </nav>
+      </aside>
+      <main class="portal-content">
+        <div class="portal-main">
+          <section class="portal-top">
+            <div>
+              <h3>Payment history</h3>
+              <p>Sample membership and contribution records for demo review.</p>
+            </div>
+            <span class="badge">Demo data</span>
+          </section>
+          <section class="card">
+            <span class="eyebrow">Transactions</span>
+            <h3>Recent payments</h3>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>Type</th><th>Reference</th><th>Amount</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Membership</td><td>MBR-10288</td><td>INR 1,000</td><td><span class="status approved">Successful</span></td></tr>
+                  <tr><td>Contribution</td><td>CNT-10231</td><td>INR 1,000</td><td><span class="status approved">Successful</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

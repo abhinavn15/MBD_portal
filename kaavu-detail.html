@@ -15,6 +15,8 @@
           <a class="active" href="kaavu-list.html">Kaavu</a>
           <a href="events.html">Events</a>
           <a href="contribution.html">Contributions</a>
+          <a href="portal-payments.html">Payments</a>
+          <a href="portal-support.html">Support</a>
           <a href="profile.html">My Profile</a>
           <a href="index.html">Logout</a>
         </nav>
@@ -28,21 +30,22 @@
             </div>
             <a class="btn btn-ghost" href="kaavu-list.html">Back to Kaavu List</a>
           </section>
-          <section class="card">
-            <h1>Muchilottu Kavu - Taliparamba</h1>
+          <section class="card page-header">
+            <span class="eyebrow">Kaavu profile</span>
+            <h1 id="kaavu-detail-name">Muchilottu Kavu - Taliparamba</h1>
             <p>
               This detail page is where members/admins can view kaavu-specific
               updates and basic information.
             </p>
-            <span class="badge">Region: Kannur North</span>
-            <span class="badge">Registered Members: 325</span>
+            <span class="badge">Region: <span id="kaavu-detail-region">Kannur North</span></span>
+            <span class="badge">Location: <span id="kaavu-detail-location">Taliparamba, Kannur</span></span>
           </section>
 
           <section class="section grid-2">
             <article class="card">
               <h3>About This Kaavu</h3>
               <p>
-                History, contact committee, location map, and key temple information
+                <span id="kaavu-detail-about-name">Muchilottu Kavu - Taliparamba</span> history, contact committee, location map, and key temple information
                 will be displayed here.
               </p>
             </article>
@@ -59,5 +62,6 @@
         </div>
       </main>
     </div>
+    <script src="demo-flow.js"></script>
   </body>
 </html>

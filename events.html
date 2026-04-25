@@ -15,6 +15,8 @@
           <a href="kaavu-list.html">Kaavu</a>
           <a class="active" href="events.html">Events</a>
           <a href="contribution.html">Contributions</a>
+          <a href="portal-payments.html">Payments</a>
+          <a href="portal-support.html">Support</a>
           <a href="profile.html">My Profile</a>
           <a href="index.html">Logout</a>
         </nav>
@@ -23,29 +25,31 @@
         <div class="portal-main">
           <section class="portal-top">
             <div>
-              <h3>Events Feed</h3>
+              <span class="eyebrow">Updates</span>
+              <h3 id="events-title">Events Feed</h3>
               <p>Event announcements and updates for kaavu members.</p>
             </div>
+            <span class="badge">Season 2026</span>
           </section>
           <section class="card">
+            <span class="eyebrow">Feed</span>
             <h3>Latest Updates</h3>
-            <table class="table">
-              <thead>
-                <tr>
-                  <th>Kaavu</th>
-                  <th>Update</th>
-                  <th>Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>Taliparamba</td><td>Theyyam rehearsal schedule published</td><td>May 12</td></tr>
-                <tr><td>Payyanur</td><td>Volunteer call for festival arrangement</td><td>May 18</td></tr>
-                <tr><td>Azhikode</td><td>Event date revised and announcement sent</td><td>May 24</td></tr>
-              </tbody>
-            </table>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Kaavu</th>
+                    <th>Update</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="events-body"></tbody>
+              </table>
+            </div>
           </section>
         </div>
       </main>
     </div>
+    <script src="demo-flow.js"></script>
   </body>
 </html>

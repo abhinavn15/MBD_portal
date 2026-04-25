@@ -12,14 +12,18 @@
         <div class="brand"><span class="brand-mark"></span> MDB Portal Login</div>
         <nav class="nav-links">
           <a href="index.html">Home</a>
+          <a href="about.html">About</a>
           <a href="register-flow.html">Become a Member</a>
+          <a href="contact.html">Contact</a>
         </nav>
       </div>
     </header>
 
     <main class="public-main auth-wrap">
       <section class="auth-card">
+        <span class="eyebrow">Member portal</span>
         <h2>Sign In</h2>
+        <p class="auth-sub">Use your registered email or phone and the password you set during registration. Demo admin: sign in with an id containing <strong>admin</strong>.</p>
 
         <form id="login-form">
           <div class="form-group">
@@ -32,7 +36,7 @@
             <input id="login-password" class="input" type="password" placeholder="Enter password" />
           </div>
 
-          <div class="inline-row" style="margin-top: 8px;">
+          <div class="inline-row stack-sm">
             <label class="checkbox-row">
               <input type="checkbox" id="remember-me" />
               Remember me
@@ -40,7 +44,7 @@
             <button type="button" id="forgot-password" class="link-btn">Forgot Password?</button>
           </div>
 
-          <div style="margin-top: 14px;">
+          <div class="form-actions">
             <button id="login-submit" type="submit" class="btn btn-primary">Login</button>
           </div>
           <div id="login-error" class="error-text"></div>

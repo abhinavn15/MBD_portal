@@ -13,6 +13,31 @@ const KAAVU_LOCATIONS = {
   "Muchilottu Kavu - Pappinisseri": "Pappinisseri, Kannur",
 };
 
+const KAAVU_REGIONS = {
+  "Muchilottu Kavu - Taliparamba": "Kannur North",
+  "Muchilottu Kavu - Payyanur": "Kannur Central",
+  "Muchilottu Kavu - Azhikode": "Kannur South",
+  "Muchilottu Kavu - Pappinisseri": "Kannur Coastal",
+};
+
+const DEFAULT_EVENTS = [
+  {
+    kaavu: "Muchilottu Kavu - Taliparamba",
+    update: "Theyyam rehearsal schedule published",
+    date: "May 12",
+  },
+  {
+    kaavu: "Muchilottu Kavu - Payyanur",
+    update: "Volunteer call for festival arrangement",
+    date: "May 18",
+  },
+  {
+    kaavu: "Muchilottu Kavu - Azhikode",
+    update: "Event date revised and announcement sent",
+    date: "May 24",
+  },
+];
+
 const DEFAULT_CONTRIBUTIONS = [
   {
     id: "CNT-10231",
@@ -54,8 +79,34 @@ function getContributions() {
   return data.contributions;
 }
 
+function getEvents() {
+  const data = getData();
+  if (!Array.isArray(data.events)) {
+    setData({ events: DEFAULT_EVENTS });
+    return [...DEFAULT_EVENTS];
+  }
+  return data.events;
+}
+
 function formatMoney(amount) {
   return new Intl.NumberFormat("en-IN").format(amount);
+}
+
+function getInitials(name) {
+  const cleaned = (name || "").trim();
+  if (!cleaned) return "MB";
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+}
+
+function getMemberId(data) {
+  if (data.memberId) return data.memberId;
+  const stamp = new Date().getFullYear();
+  const randomPart = Math.floor(10000 + Math.random() * 89999);
+  const memberId = `MDB-${stamp}-${randomPart}`;
+  setData({ memberId });
+  return memberId;
 }
 
 function initPlanPage() {
@@ -70,7 +121,7 @@ function initPlanPage() {
     cards.forEach((card) => {
       if (card.dataset.plan === existing) {
         card.classList.add("selected");
-        selectedText.textContent = `Selected: ${PLANS[existing].name} - INR ${formatMoney(PLANS[existing].amount)}`;
+        selectedText.innerHTML = `<strong>Selected:</strong> ${PLANS[existing].name} - INR ${formatMoney(PLANS[existing].amount)}`;
       }
     });
   }
@@ -81,7 +132,7 @@ function initPlanPage() {
       card.classList.add("selected");
       const planId = card.dataset.plan;
       setData({ planId });
-      selectedText.textContent = `Selected: ${PLANS[planId].name} - INR ${formatMoney(PLANS[planId].amount)}`;
+      selectedText.innerHTML = `<strong>Selected:</strong> ${PLANS[planId].name} - INR ${formatMoney(PLANS[planId].amount)}`;
       error.textContent = "";
     });
   });
@@ -105,7 +156,7 @@ function initDetailsPage() {
     ? `${plan.name} - INR ${formatMoney(plan.amount)}`
     : "Not selected";
 
-  ["fullName", "phone", "email", "address", "kaavu"].forEach((field) => {
+  ["fullName", "phone", "email", "address", "kaavu", "password"].forEach((field) => {
     if (data[field]) {
       const el = document.getElementById(field);
       if (el) el.value = data[field];
@@ -117,6 +168,8 @@ function initDetailsPage() {
     const fullName = document.getElementById("fullName").value.trim();
     const phone = document.getElementById("phone").value.trim();
     const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
     const address = document.getElementById("address").value.trim();
     const kaavu = document.getElementById("kaavu").value;
     const error = document.getElementById("details-error");
@@ -133,8 +186,16 @@ function initDetailsPage() {
       error.textContent = "Please enter a valid phone number.";
       return;
     }
+    if (!password || password.length < 6) {
+      error.textContent = "Password must be at least 6 characters.";
+      return;
+    }
+    if (password !== confirmPassword) {
+      error.textContent = "Password and confirm password do not match.";
+      return;
+    }
 
-    setData({ fullName, phone, email, address, kaavu });
+    setData({ fullName, phone, email, password, address, kaavu });
     window.location.href = "membership-payment.html";
   });
 }
@@ -159,7 +220,7 @@ function initPaymentPage() {
         "Missing registration details. Please complete previous steps.";
       return;
     }
-    setData({ paymentStatus: "successful" });
+    setData({ paymentStatus: "successful", approvalStatus: "pending" });
   });
 }
 
@@ -176,9 +237,23 @@ function initApprovalPage() {
   document.getElementById("app-kaavu").textContent = data.kaavu || "-";
 
   const approveBtn = document.getElementById("approve-member");
+  if (!approveBtn) return;
   approveBtn.addEventListener("click", () => {
-    setData({ approvalStatus: "approved" });
+    setData({ approvalStatus: "approved", approvalDate: new Date().toISOString().slice(0, 10) });
   });
+}
+
+function initPendingPage() {
+  const pendingStatus = document.getElementById("pending-current-status");
+  if (!pendingStatus) return;
+  const data = getData();
+  if (data.approvalStatus === "approved") {
+    pendingStatus.textContent = "Status: Approved - You can now login";
+    pendingStatus.className = "status approved";
+    return;
+  }
+  pendingStatus.textContent = "Status: Pending Committee Approval";
+  pendingStatus.className = "status pending";
 }
 
 function initMemberDashboard() {
@@ -208,12 +283,105 @@ function initMemberDashboard() {
     : "Yearly Membership";
 }
 
+function initKaavuListPage() {
+  const listRoot = document.getElementById("kaavu-list-grid");
+  if (!listRoot) return;
+  const data = getData();
+  const selected = data.kaavu || "Muchilottu Kavu - Taliparamba";
+  const names = Object.keys(KAAVU_LOCATIONS);
+  listRoot.innerHTML = "";
+
+  names.forEach((name) => {
+    const card = document.createElement("article");
+    card.className = "card kaavu-dir-card";
+    card.innerHTML = `
+      <h3>${name}</h3>
+      <p>${KAAVU_REGIONS[name] || "Kannur Region"}</p>
+      <span class="badge">${name === selected ? "Your Selected Kaavu" : "MDB Network Kaavu"}</span>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="kaavu-detail.html?kaavu=${encodeURIComponent(name)}">View Details</a>
+      </div>
+    `;
+    listRoot.appendChild(card);
+  });
+}
+
+function initKaavuDetailPage() {
+  const titleNode = document.getElementById("kaavu-detail-name");
+  if (!titleNode) return;
+  const params = new URLSearchParams(window.location.search);
+  const selectedFromUrl = params.get("kaavu");
+  const data = getData();
+  const kaavu = selectedFromUrl || data.kaavu || "Muchilottu Kavu - Taliparamba";
+
+  titleNode.textContent = kaavu;
+  const regionNode = document.getElementById("kaavu-detail-region");
+  const locationNode = document.getElementById("kaavu-detail-location");
+  const aboutNameNode = document.getElementById("kaavu-detail-about-name");
+
+  if (regionNode) regionNode.textContent = KAAVU_REGIONS[kaavu] || "Kannur Region";
+  if (locationNode) locationNode.textContent = KAAVU_LOCATIONS[kaavu] || "Kannur";
+  if (aboutNameNode) aboutNameNode.textContent = kaavu;
+}
+
+function initEventsPage() {
+  const body = document.getElementById("events-body");
+  const titleNode = document.getElementById("events-title");
+  if (!body) return;
+  const data = getData();
+  const selectedKaavu = data.kaavu || "Muchilottu Kavu - Taliparamba";
+  if (titleNode) titleNode.textContent = `Events Feed - ${selectedKaavu}`;
+
+  const events = getEvents();
+  body.innerHTML = "";
+  events.forEach((item) => {
+    const row = document.createElement("tr");
+    const highlight = item.kaavu === selectedKaavu ? '<span class="status approved">Your Kaavu</span>' : "";
+    row.innerHTML = `
+      <td>${item.kaavu}</td>
+      <td>${item.update} ${highlight}</td>
+      <td>${item.date}</td>
+    `;
+    body.appendChild(row);
+  });
+}
+
+function initProfilePage() {
+  const nameNode = document.getElementById("profile-name");
+  if (!nameNode) return;
+  const data = getData();
+  const plan = PLANS[data.planId];
+  const memberName = data.fullName || "MDB Member";
+  const kaavu = data.kaavu || "Muchilottu Kavu - Taliparamba";
+  const memberId = getMemberId(data);
+  const approvalDate = data.approvalDate || "2026-04-25";
+
+  nameNode.textContent = memberName;
+  document.getElementById("profile-avatar").textContent = getInitials(memberName);
+  document.getElementById("profile-member-id").textContent = memberId;
+  document.getElementById("profile-plan").textContent = plan ? `${plan.name} - INR ${formatMoney(plan.amount)}` : "Yearly Membership";
+  document.getElementById("profile-kaavu").textContent = kaavu;
+  document.getElementById("profile-approval-date").textContent = approvalDate;
+
+  document.getElementById("profile-basic-name").textContent = memberName;
+  document.getElementById("profile-basic-email").textContent = data.email || "-";
+  document.getElementById("profile-basic-phone").textContent = data.phone || "-";
+  document.getElementById("profile-basic-address").textContent = data.address || "-";
+  document.getElementById("profile-membership-plan").textContent = plan ? `${plan.name} - INR ${formatMoney(plan.amount)}` : "Yearly Membership";
+  document.getElementById("profile-membership-kaavu").textContent = kaavu;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initPlanPage();
   initDetailsPage();
   initPaymentPage();
   initApprovalPage();
+  initPendingPage();
   initMemberDashboard();
+  initKaavuListPage();
+  initKaavuDetailPage();
+  initEventsPage();
+  initProfilePage();
   initAdminDashboard();
   initLoginPage();
   initContributionPage();
@@ -267,6 +435,12 @@ function initLoginPage() {
       }
 
       if (isMemberAlias || isRegisteredMember) {
+        if (isRegisteredMember && data.password && pass !== data.password) {
+          submit.textContent = "Login";
+          submit.disabled = false;
+          error.textContent = "Incorrect password. Please try again.";
+          return;
+        }
         if (data.approvalStatus !== "approved") {
           submit.textContent = "Login";
           submit.disabled = false;

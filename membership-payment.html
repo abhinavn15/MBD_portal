@@ -12,16 +12,18 @@
         <div class="brand"><span class="brand-mark"></span> MDB Payment</div>
         <nav class="nav-links">
           <a href="index.html">Home</a>
+          <a href="registration-details.html">Edit details</a>
           <a href="login.html">Login</a>
         </nav>
       </div>
     </header>
 
     <main class="public-main">
-      <section class="section card">
+      <section class="section card page-header">
+        <span class="eyebrow">Step 3 of 4</span>
         <h1>Pay Membership Fee</h1>
-        <p>Complete payment to submit membership request for committee approval.</p>
-        <div class="steps">
+        <p class="page-lead">Review your summary and submit for committee verification. Payment options below are illustrative for this demo.</p>
+        <div class="steps steps-spaced">
           <div class="step"><strong>Step 1</strong><br />Select Membership Plan</div>
           <div class="step"><strong>Step 2</strong><br />Enter Registration Details</div>
           <div class="step active-step"><strong>Step 3</strong><br />Pay Membership Fee</div>
@@ -39,18 +41,21 @@
         </article>
         <article class="card">
           <h3>Payment Method</h3>
-          <ul class="list">
-            <li>UPI</li>
-            <li>Card</li>
-            <li>Net Banking</li>
-          </ul>
-          <span class="status approved">Transaction Status: Successful</span>
+          <div class="tag-list">
+            <span class="tag">UPI</span>
+            <span class="tag">Card</span>
+            <span class="tag">Net Banking</span>
+          </div>
+          <p class="stack-sm">This screen simulates a successful gateway response for demo walkthroughs.</p>
+          <span class="status approved">Transaction status: Successful</span>
         </article>
       </section>
 
       <section class="section card">
-        <a id="submit-payment" class="btn btn-primary" href="committee-approval.html">Submit for Committee Approval</a>
-        <a class="btn btn-ghost" href="registration-details.html">Back to Registration Details</a>
+        <div class="form-actions">
+          <a id="submit-payment" class="btn btn-primary" href="pending-approval.html">Submit for Committee Approval</a>
+          <a class="btn btn-ghost" href="registration-details.html">Back to Registration Details</a>
+        </div>
         <div id="payment-error" class="error-text"></div>
       </section>
     </main>

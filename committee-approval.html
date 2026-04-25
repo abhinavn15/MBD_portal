@@ -12,17 +12,20 @@
         <div class="brand"><span class="brand-mark"></span> MDB Committee Review</div>
         <nav class="nav-links">
           <a href="index.html">Home</a>
+          <a href="pending-approval.html">Applicant view</a>
+          <a href="admin-dashboard.html">Committee view</a>
           <a href="login.html">Login</a>
         </nav>
       </div>
     </header>
 
     <main class="public-main">
-      <section class="section card">
+      <section class="section card page-header">
+        <span class="eyebrow">Step 4 of 4</span>
         <h1>Committee Approval</h1>
-        <p>Your membership request has been submitted and is currently under committee review.</p>
+        <p class="page-lead">Your membership request has been submitted and is currently under committee review.</p>
         <span class="status pending">Status: Awaiting Committee Approval</span>
-        <div class="steps" style="margin-top: 12px;">
+        <div class="steps steps-spaced">
           <div class="step"><strong>Step 1</strong><br />Select Membership Plan</div>
           <div class="step"><strong>Step 2</strong><br />Enter Registration Details</div>
           <div class="step"><strong>Step 3</strong><br />Pay Membership Fee</div>
@@ -30,7 +33,8 @@
         </div>
       </section>
 
-      <section class="section card">
+      <section class="section card section-highlight">
+        <span class="eyebrow">Application snapshot</span>
         <h3>Submitted Application</h3>
         <p>Name: <strong id="app-name">Member</strong></p>
         <p>Plan: <strong id="app-plan">-</strong></p>
@@ -39,7 +43,10 @@
       </section>
 
       <section class="section card">
-        <a id="approve-member" class="btn btn-success" href="index.html">Return to Website</a>
+        <p class="page-lead">For this demo, use the button below to simulate committee approval so the member can sign in.</p>
+        <div class="form-actions">
+          <a id="approve-member" class="btn btn-success" href="index.html">Simulate approval &amp; return home</a>
+        </div>
       </section>
     </main>
     <script src="demo-flow.js"></script>

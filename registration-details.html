@@ -12,16 +12,19 @@
         <div class="brand"><span class="brand-mark"></span> MDB Registration</div>
         <nav class="nav-links">
           <a href="index.html">Home</a>
+          <a href="register-flow.html">Plans</a>
+          <a href="contact.html">Contact</a>
           <a href="login.html">Login</a>
         </nav>
       </div>
     </header>
 
     <main class="public-main">
-      <section class="section card">
+      <section class="section card page-header">
+        <span class="eyebrow">Step 2 of 4</span>
         <h1>Registration Details</h1>
-        <p>Enter your basic details and select your nearby kaavu for membership mapping.</p>
-        <div class="steps">
+        <p class="page-lead">Enter your details and choose your nearby kaavu. Use a password you will remember for portal login after approval.</p>
+        <div class="steps steps-spaced">
           <div class="step"><strong>Step 1</strong><br />Select Membership Plan</div>
           <div class="step active-step"><strong>Step 2</strong><br />Enter Registration Details</div>
           <div class="step"><strong>Step 3</strong><br />Pay Membership Fee</div>
@@ -30,8 +33,9 @@
       </section>
 
       <section class="section card">
-        <h3>Member Information Form</h3>
-        <p>Selected Plan: <strong id="details-plan">Not selected</strong></p>
+        <span class="eyebrow">Your details</span>
+        <h3>Member Information</h3>
+        <p>Selected plan: <strong id="details-plan">Not selected</strong></p>
         <form id="registration-form">
           <div class="form-grid">
             <div class="form-group">
@@ -47,6 +51,15 @@
               <input class="input" id="email" type="email" placeholder="Enter email address" />
             </div>
             <div class="form-group">
+              <label for="password">Set Password</label>
+              <input class="input" id="password" type="password" placeholder="Create password" />
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input class="input" id="confirmPassword" type="password" placeholder="Re-enter password" />
+              <span class="field-hint">Minimum 6 characters. You will use this password with your email or phone to sign in.</span>
+            </div>
+            <div class="form-group">
               <label for="kaavu">Select Nearby Kaavu</label>
               <select class="select" id="kaavu">
                 <option value="">Choose kaavu</option>
@@ -57,11 +70,11 @@
               </select>
             </div>
           </div>
-          <div class="form-group" style="margin-top: 12px;">
+          <div class="form-group stack-sm">
             <label for="address">Address</label>
             <textarea class="textarea" id="address" placeholder="Enter address"></textarea>
           </div>
-          <div style="margin-top: 14px;">
+          <div class="form-actions">
             <button type="submit" class="btn btn-primary">Proceed to Payment</button>
             <a class="btn btn-ghost" href="register-flow.html">Back to Membership Plans</a>
           </div>

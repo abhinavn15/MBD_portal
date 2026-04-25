@@ -15,6 +15,8 @@
           <a href="kaavu-list.html">Kaavu</a>
           <a href="events.html">Events</a>
           <a href="contribution.html">Contributions</a>
+          <a href="portal-payments.html">Payments</a>
+          <a href="portal-support.html">Support</a>
           <a class="active" href="profile.html">My Profile</a>
           <a href="index.html">Logout</a>
         </nav>
@@ -23,6 +25,7 @@
         <div class="portal-main">
           <section class="portal-top">
             <div>
+              <span class="eyebrow">Account</span>
               <h3>My Profile</h3>
               <p>Profile and membership details.</p>
             </div>
@@ -31,27 +34,27 @@
 
           <section class="card profile-hero">
             <div class="profile-header">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <div class="avatar">HM</div>
+              <div class="profile-identity">
+                <div id="profile-avatar" class="avatar">HM</div>
                 <div>
-                  <h2>Harikrishnan M</h2>
-                  <p>Member ID: MDB-2026-01427</p>
+                  <h2 id="profile-name">Harikrishnan M</h2>
+                  <p>Member ID: <span id="profile-member-id">MDB-2026-01427</span></p>
                 </div>
               </div>
-              <a class="btn btn-primary" href="#">Edit Profile</a>
+              <a class="btn btn-ghost" href="#">Edit profile</a>
             </div>
             <div class="profile-meta">
               <div class="meta-item">
                 <div class="label">Membership Plan</div>
-                <strong>Family Plan</strong>
+                <strong id="profile-plan">Family Plan</strong>
               </div>
               <div class="meta-item">
-                <div class="label">Member Since</div>
-                <strong>April 2026</strong>
+                <div class="label">Approved Date</div>
+                <strong id="profile-approval-date">2026-04-25</strong>
               </div>
               <div class="meta-item">
                 <div class="label">Assigned Kaavu</div>
-                <strong>Muchilottu Kavu - Taliparamba</strong>
+                <strong id="profile-kaavu">Muchilottu Kavu - Taliparamba</strong>
               </div>
               <div class="meta-item">
                 <div class="label">Status</div>
@@ -64,18 +67,18 @@
             <article class="card">
               <h3>Basic Information</h3>
               <ul class="info-list">
-                <li><span class="label">Full Name</span><span class="value">Harikrishnan M</span></li>
-                <li><span class="label">Email</span><span class="value">harikrishnan@example.com</span></li>
-                <li><span class="label">Phone</span><span class="value">+91-9876543210</span></li>
-                <li><span class="label">Address</span><span class="value">Taliparamba, Kannur</span></li>
+                <li><span class="label">Full Name</span><span id="profile-basic-name" class="value">Harikrishnan M</span></li>
+                <li><span class="label">Email</span><span id="profile-basic-email" class="value">harikrishnan@example.com</span></li>
+                <li><span class="label">Phone</span><span id="profile-basic-phone" class="value">+91-9876543210</span></li>
+                <li><span class="label">Address</span><span id="profile-basic-address" class="value">Taliparamba, Kannur</span></li>
               </ul>
             </article>
             <article class="card">
               <h3>Membership Info</h3>
               <ul class="info-list">
-                <li><span class="label">Plan</span><span class="value">Family Plan</span></li>
+                <li><span class="label">Plan</span><span id="profile-membership-plan" class="value">Family Plan</span></li>
                 <li><span class="label">Status</span><span class="value">Active</span></li>
-                <li><span class="label">Kaavu</span><span class="value">Muchilottu Kavu - Taliparamba</span></li>
+                <li><span class="label">Kaavu</span><span id="profile-membership-kaavu" class="value">Muchilottu Kavu - Taliparamba</span></li>
                 <li><span class="label">Renewal Date</span><span class="value">24 Apr 2027</span></li>
               </ul>
             </article>
@@ -83,5 +86,6 @@
         </div>
       </main>
     </div>
+    <script src="demo-flow.js"></script>
   </body>
 </html>
